@@ -79,7 +79,7 @@ I am a full-stack developer with over 2 years of experience in building scalable
 ## **GitHub Trophies**
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/trophies.svg" alt="GitHub Trophies: stars, commits, followers, pull requests, repositories, organizations, languages and experience" />
+  <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/trophies.svg" alt="GitHub Trophies: AllSuperRank, MultiLanguage, Followers, PullRequest, Stars, Repositories, Commit, Issues, LongTimeUser, AncientUser and Joined2020" />
 </p>
 
 <img src="https://www.animatedimages.org/data/media/562/animated-line-image-0184.gif" width="1920" />
