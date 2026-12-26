@@ -30,15 +30,12 @@ I am a full-stack developer with over 2 years of experience in building scalable
   <img src="https://readme-typing-svg.herokuapp.com?font=Fira%20Code&size=22&pause=1000&color=8A2BE2&width=435&lines=Full-Stack%20Dev;Building%20scalable%20apps;Efficient%20applications;Open%20to%20collaboration;Let's%20build%20together!&center=true&vCenter=true&repeat=true" alt="Typing SVG" />
 </p>
 
-<p align="right"><a href="https://www.buymeacoffee.com/raunak0400"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" width="200" height="56" alt="Buy Me a Coffee" /></a></p>
-
-![Profile views](https://komarev.com/ghpvc/?username=raunak0400&label=Profile%20Views&color=blueviolet&style=flat) [![wakatime](https://wakatime.com/badge/user/b0e62fd5-64f1-422f-ba63-28e1785afd6c.svg)](https://wakatime.com/@b0e62fd5-64f1-422f-ba63-28e1785afd6c)
+<p align="right"><img align="middle" src="https://komarev.com/ghpvc/?username=raunak0400&label=Profile%20Views&color=blueviolet&style=flat" alt="Profile views" /> <a href="https://wakatime.com/@b0e62fd5-64f1-422f-ba63-28e1785afd6c"><img align="middle" src="https://wakatime.com/badge/user/b0e62fd5-64f1-422f-ba63-28e1785afd6c.svg" alt="wakatime" /></a> <a href="https://www.buymeacoffee.com/raunak0400"><img align="middle" src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" width="160" height="45" alt="Buy Me a Coffee" /></a></p>
 
 
 
 ## **💻 About Me**
 
-<img align="right" alt="Coding" width="320" src="https://raw.githubusercontent.com/shahriyor-sharifjonov/shahriyor-sharifjonov/master/coding-2.gif">
 
 - 🌱 I'm currently learning WEB3, CRYPTO, DEVOPS, BLOCKCHAIN
 - 💬 Ask me about DSA,SYSTEM DESIGN,WEB3,CRYPTO,DEVOPS
@@ -50,15 +47,6 @@ I am a full-stack developer with over 2 years of experience in building scalable
   > *but every process points to words unsaid.*
   > *They say I'm a master, that my logic is sound —*
   > *but in the code of my heart, a bug is profound."*
-
-<br>
-
-<div align="center">
-  <a href="https://open.spotify.com/user/raunak0400">
-    <img src="https://raunak0400.vercel.app/api/orchestrator?background_type=blur_dark&border_color=ffffff" alt="Spotify Now Playing" />
-  </a>
-</div>
-
 
 
 <img src="https://www.animatedimages.org/data/media/562/animated-line-image-0184.gif" width="1920" />
@@ -263,13 +251,6 @@ I am a full-stack developer with over 2 years of experience in building scalable
 
 </div>
 
-## My Contribution Graph
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/profile-3d-contrib/profile-night-rainbow.svg" alt="3D Contribution Graph" width="600" />
-</div>
-
-
 ## Extra Insights (cards)
 
 <div align="center">
@@ -282,19 +263,6 @@ I am a full-stack developer with over 2 years of experience in building scalable
 
 </div>
 
----
-
-## OSSInsight Dashboard
-
-<div align="center">
-  <a href="https://next.ossinsight.io/widgets/official/compose-user-dashboard-stats?user_id=151940169" target="_blank" rel="noopener noreferrer">
-    <img alt="Dashboard stats of @raunak0400" src="https://next.ossinsight.io/widgets/official/compose-user-dashboard-stats/thumbnail.png?user_id=151940169&image_size=auto&color_scheme=dark" width="771" height="auto" />
-  </a>
-</div>
-
-
-
-
 <img src="https://www.animatedimages.org/data/media/562/animated-line-image-0184.gif" width="1920" />
 
 <div align="center">
@@ -302,12 +270,6 @@ I am a full-stack developer with over 2 years of experience in building scalable
 ### Hacktoberfest Badges 2025
 
 [![An image of @raunak0400's Holopin badges, which is a link to view their full Holopin profile](https://holopin.me/raunak0400)](https://holopin.io/@raunak0400)
-
-<img src="https://www.animatedimages.org/data/media/562/animated-line-image-0184.gif" width="1920" />
-
-### LeetCode Progress
-
-[![LeetCode Stats](https://leetcard.jacoblin.cool/raunak0400?ext=heatmap&theme=dark)](https://leetcode.com/raunak0400/)
 
 </div>
 <img src="https://www.animatedimages.org/data/media/562/animated-line-image-0184.gif" width="1920" />
