@@ -30,7 +30,9 @@ I am a full-stack developer with over 2 years of experience in building scalable
   <img src="https://readme-typing-svg.herokuapp.com?font=Fira%20Code&size=22&pause=1000&color=8A2BE2&width=435&lines=Full-Stack%20Dev;Building%20scalable%20apps;Efficient%20applications;Open%20to%20collaboration;Let's%20build%20together!&center=true&vCenter=true&repeat=true" alt="Typing SVG" />
 </p>
 
-<p align="right"><img align="middle" src="https://komarev.com/ghpvc/?username=raunak0400&label=Profile%20Views&color=blueviolet&style=flat" alt="Profile views" /> <a href="https://wakatime.com/@b0e62fd5-64f1-422f-ba63-28e1785afd6c"><img align="middle" src="https://wakatime.com/badge/user/b0e62fd5-64f1-422f-ba63-28e1785afd6c.svg" alt="wakatime" /></a> <a href="https://www.buymeacoffee.com/raunak0400"><img align="middle" src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" width="160" height="45" alt="Buy Me a Coffee" /></a></p>
+<a href="https://www.buymeacoffee.com/raunak0400"><img align="right" src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" width="200" height="56" alt="Buy Me a Coffee" /></a>
+
+![Profile views](https://komarev.com/ghpvc/?username=raunak0400&label=Profile%20Views&color=blueviolet&style=flat) [![wakatime](https://wakatime.com/badge/user/b0e62fd5-64f1-422f-ba63-28e1785afd6c.svg)](https://wakatime.com/@b0e62fd5-64f1-422f-ba63-28e1785afd6c)
 
 
 
