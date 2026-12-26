@@ -265,6 +265,12 @@ I am a full-stack developer with over 2 years of experience in building scalable
 
 </div>
 
+## GitHub Dashboard
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/dashboard.svg" alt="GitHub dashboard: starred repos, stars earned, repositories contributed to, pull requests and lines changed, issues, code reviews, top languages and monthly activity" />
+</p>
+
 <img src="https://www.animatedimages.org/data/media/562/animated-line-image-0184.gif" width="1920" />
 
 <div align="center">
