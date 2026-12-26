@@ -40,9 +40,8 @@ I am a full-stack developer with over 2 years of experience in building scalable
 
 - 🌱 I'm currently learning WEB3, CRYPTO, DEVOPS, BLOCKCHAIN
 - 💬 Ask me about DSA,SYSTEM DESIGN,WEB3,CRYPTO,DEVOPS
-- 👨‍💻 My Portfolio is available at (<https://imraunak.dev>)
-- 📫 How to reach me <contact@imraunak.dev>
-- 📄 My Resume is available here [RESUME](https://drive.google.com/file/d/1B3vdUeGqCTcdR1TwmGHY1RGBEUtUWHr5/view?usp=sharing)
+- 👨‍💻 My Portfolio is available at (<https://raunakj.wtf>)
+- 📫 How to reach me <raunakkumarjha233@gmail.com>
 - ⚡ **Fun fact →**
 
   > *"I try to fork my life, to start a brand new thread,*
@@ -65,11 +64,11 @@ I am a full-stack developer with over 2 years of experience in building scalable
 ## **Socials**
 
 <p align="left">
-  <a href="mailto:contact@imraunak.dev" target="_blank"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" /></a>
-  <a href="https://imraunak.dev" target="_blank"><img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white" /></a>
+  <a href="mailto:raunakkumarjha233@gmail.com" target="_blank"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" /></a>
+  <a href="https://raunakj.wtf" target="_blank"><img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white" /></a>
   <a href="https://instagram.com/raunak.1812" target="_blank"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" /></a>
   <a href="https://github.com/raunak0400" target="_blank"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" /></a>
-  <a href="https://linkedin.com/in/in/raunak0400" target="_blank"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
+  <a href="https://linkedin.com/in/raunak0400" target="_blank"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
   <a href="https://leetcode.com/raunak0400" target="_blank"><img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=white" /></a>
 </p>
 
