@@ -54,7 +54,7 @@ I am a full-stack developer with over 2 years of experience in building scalable
 
 <div align="center">
   <a href="https://raunak0400.vercel.app/redirect">
-    <img src="https://raunak0400.vercel.app/api/orchestrator?background_type=blur_dark&border_color=ffffff" alt="Now Playing" />
+    <img src="https://raunak0400.vercel.app/api/orchestrator?compact=true&background_type=blur_dark&border_color=ffffff" alt="Now Playing" width="400" height="80" />
   </a>
 </div>
 
