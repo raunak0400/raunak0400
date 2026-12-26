@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="-16 -16 160 160" role="img" aria-label="HTML5">
+  <title>HTML5</title>
+  <style>
+    .enter{animation:enter .75s cubic-bezier(.2,.9,.25,1.15) both}
+    .float{animation:float 2.8s ease-in-out infinite}
+    /* whole-logo motions */
+    .m-spin{animation:spin 9s linear infinite}
+    .m-spinslow{animation:spin 14s linear infinite}
+    .m-pulse{animation:breathe 1.8s ease-in-out infinite}
+    .m-hop{animation:hop 1.3s ease-in-out infinite}
+    .m-rock{animation:rock 2.2s ease-in-out infinite}
+    .m-wobble{animation:wobble 2.4s ease-in-out infinite}
+    .m-pop{animation:pop 1.9s ease-in-out infinite}
+    .m-pour{animation:pour 2.4s ease-in-out infinite}
+    .m-flicker{animation:flicker 1.1s ease-in-out infinite}
+    .m-wave{animation:wave 2s ease-in-out infinite}
+    .m-turn{animation:turn 3.2s ease-in-out infinite}
+    .m-swim{animation:swim 2.4s ease-in-out infinite}
+    .m-nod{animation:nod 2s ease-in-out infinite}
+    .m-zap{animation:zap 1.6s ease-in-out infinite}
+    .m-sway{animation:sway 2.4s ease-in-out infinite}
+    .m-bob{animation:shipbob 2.6s ease-in-out infinite}
+    .m-flipx{animation:flipx 3s ease-in-out infinite}
+    /* motions of individual layers inside a logo */
+    .p-beat{animation:beat 1.3s ease-in-out infinite}
+    .p-spin{animation:spin 6s linear infinite}
+    .p-orbA{animation:orb 2.6s ease-in-out infinite}
+    .p-orbB{animation:orb 2.6s ease-in-out infinite reverse}
+    .p-bob{animation:bob 1.5s ease-in-out infinite}
+    .p-blink{animation:blink 1.2s ease-in-out infinite}
+    .p-flameA{animation:flameA 1.3s ease-in-out infinite}
+    .p-flameB{animation:flameB 1.1s ease-in-out infinite}
+    .p-flameC{animation:flameC .9s ease-in-out infinite}
+    .p-smile{animation:smile 1.8s ease-in-out infinite}
+    .p-hop{animation:phop 1.2s ease-in-out infinite}
+    .p-splitA{animation:splitA 2s ease-in-out infinite}
+    .p-splitB{animation:splitB 2s ease-in-out infinite}
+    @keyframes enter{0%{opacity:0;transform:scale(.4)}60%{opacity:1}100%{opacity:1;transform:scale(1)}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+    @keyframes hop{0%,100%{transform:translateY(0) scale(1,1)}18%{transform:translateY(-12px) scale(.95,1.07)}34%{transform:translateY(0) scale(1.09,.91)}46%{transform:translateY(0) scale(.98,1.03)}60%{transform:translateY(0) scale(1,1)}}
+    @keyframes rock{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+    @keyframes wobble{0%,100%{transform:rotate(0)}12%{transform:rotate(-13deg)}26%{transform:rotate(11deg)}40%{transform:rotate(-7deg)}54%{transform:rotate(3deg)}68%{transform:rotate(0)}}
+    @keyframes pop{0%,100%{transform:scale(1,1)}25%{transform:scale(1.17,.84)}45%{transform:scale(.88,1.14)}65%{transform:scale(1.05,.97)}80%{transform:scale(1,1)}}
+    @keyframes pour{0%,100%{transform:rotate(0)}20%,42%{transform:rotate(-19deg)}62%{transform:rotate(0)}}
+    @keyframes flicker{0%,100%{transform:scale(1,1) rotate(0)}25%{transform:scale(.94,1.1) rotate(-3deg)}55%{transform:scale(1.04,.94) rotate(2.5deg)}80%{transform:scale(.98,1.06) rotate(-1.5deg)}}
+    @keyframes wave{0%,100%{transform:translateX(-8px) skewX(-8deg)}50%{transform:translateX(8px) skewX(8deg)}}
+    @keyframes turn{0%{transform:rotate(0)}50%,100%{transform:rotate(360deg)}}
+    @keyframes swim{0%,100%{transform:translateY(2px) rotate(-9deg)}50%{transform:translateY(-8px) rotate(9deg)}}
+    @keyframes nod{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-5px)}}
+    @keyframes zap{0%,40%,100%{transform:scale(1);opacity:1}8%{transform:scale(1.18);opacity:1}16%{transform:scale(.96);opacity:.5}24%{transform:scale(1.13);opacity:1}32%{transform:scale(1);opacity:.75}}
+    @keyframes sway{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(13deg)}}
+    @keyframes shipbob{0%,100%{transform:translateY(3px) rotate(-5deg)}50%{transform:translateY(-6px) rotate(5deg)}}
+    @keyframes flipx{0%,45%,100%{transform:scaleX(1)}72%{transform:scaleX(.08)}}
+    @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+    @keyframes orb{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+    @keyframes flameA{0%,100%{transform:scale(1,1) skewX(0)}50%{transform:scale(1.05,1.09) skewX(-4deg)}}
+    @keyframes flameB{0%,100%{transform:scale(1,1.06) skewX(3deg)}50%{transform:scale(.95,.94) skewX(-3deg)}}
+    @keyframes flameC{0%,100%{transform:scale(.97,1)}50%{transform:scale(1.04,1.1) skewX(5deg)}}
+    @keyframes smile{0%,100%{transform:translateY(0) scaleX(1)}50%{transform:translateY(5px) scaleX(.93)}}
+    @keyframes phop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    @keyframes splitA{0%,100%{transform:translate(0,0)}50%{transform:translate(-4px,-4px)}}
+    @keyframes splitB{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,4px)}}
+    @media (prefers-reduced-motion:reduce){.enter,.float,.ic,[class^="p-"]{animation:none!important}}
+  </style>
+  <g transform="translate(64,64)"><g class="enter" style="animation-delay:0.50s"><g transform="translate(-64,-64)"><g transform="translate(64,64)"><g class="float" style="animation-delay:-0.64s"><g transform="translate(-64,-64)"><g transform="translate(64,64)"><g class="ic m-wobble" style="animation-delay:2.30s"><g transform="translate(-64,-64)"><path fill="#E44D26" d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z"/><path fill="#F16529" d="M64 116.8l36.378-10.086 8.559-95.878H64z"/><g transform="translate(64,64)"><g class="p-beat" style="animation-delay:0.00s"><g transform="translate(-64,-64)"><path fill="#EBEBEB" d="M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692 3.382 37.927H64zm0 35.743l-.061.017-15.327-4.14-.979-10.975H33.816l1.928 21.609 28.193 7.826.063-.017z"/></g></g></g><g transform="translate(64,64)"><g class="p-beat" style="animation-delay:0.00s"><g transform="translate(-64,-64)"><path fill="#fff" d="M63.952 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z"/></g></g></g></g></g></g></g></g></g></g></g></g>
+</svg>

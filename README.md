@@ -85,7 +85,165 @@ I am a full-stack developer with over 2 years of experience in building scalable
 <img src="https://www.animatedimages.org/data/media/562/animated-line-image-0184.gif" width="1920" />
 <div align=center>
 
-<img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/tech-arsenal.svg" alt="Tech Arsenal: Languages (C, C++, Python, JavaScript, TypeScript); Frontend (React, Tailwind CSS, CSS3, HTML5, Next.js); Backend (Flask, Django, FastAPI, Node.js); Databases (MongoDB, MySQL, PostgreSQL, Redis); DevOps (AWS, Docker, Git, Kubernetes, Nginx, GitHub Actions, Kafka); BaaS (Firebase, Netlify, Supabase, Vercel)" width="100%" />
+#### Programming Languages
+
+<table align="center">
+  <tr>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/c.svg" alt="C" width="40" height="40" />
+      <br>C
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/cpp.svg" alt="C++" width="40" height="40" />
+      <br>C++
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/python.svg" alt="Python" width="40" height="40" />
+      <br>Python
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/javascript.svg" alt="JavaScript" width="40" height="40" />
+      <br>JavaScript
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/typescript.svg" alt="TypeScript" width="40" height="40" />
+      <br>TypeScript
+    </td>
+
+  </tr>
+</table>
+
+#### Frontend Development
+
+<table align="center">
+  <tr>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/react.svg" alt="React" width="40" height="40" />
+      <br>React
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/tailwindcss.svg" alt="Tailwind CSS" width="40" height="40" />
+      <br>Tailwind CSS
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/css3.svg" alt="CSS3" width="40" height="40" />
+      <br>CSS3
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/html5.svg" alt="HTML5" width="40" height="40" />
+      <br>HTML5
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/nextjs.svg" alt="Next.js" width="40" height="40" />
+      <br>Next.js
+    </td>
+  </tr>
+  </tr>
+</table>
+
+#### Backend Development
+
+<table align="center">
+  <tr>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/flask.svg" alt="Flask" width="40" height="40" />
+      <br>Flask
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/django.svg" alt="Django" width="40" height="40" />
+      <br>Django
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/fastapi.svg" alt="FastAPI" width="40" height="40" />
+      <br>FastAPI
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/nodejs.svg" alt="Node.js" width="40" height="40" />
+      <br>Node.js
+    </td>
+  </tr>
+</table>
+
+#### Databases
+
+<table align="center">
+  <tr>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/mongodb.svg" alt="MongoDB" width="40" height="40" />
+      <br>MongoDB
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/mysql.svg" alt="MySQL" width="40" height="40" />
+      <br>MySQL
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/postgresql.svg" alt="PostgreSQL" width="40" height="40" />
+      <br>PostgreSQL
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/redis.svg" alt="Redis" width="40" height="40" />
+      <br>Redis
+    </td>
+  </tr>
+</table>
+
+#### DevOps
+
+<table align="center">
+  <tr>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/aws.svg" alt="AWS" width="40" height="40" />
+      <br>AWS
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/docker.svg" alt="Docker" width="40" height="40" />
+      <br>Docker
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/git.svg" alt="Git" width="40" height="40" />
+      <br>Git
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/kubernetes.svg" alt="Kubernetes" width="40" height="40" />
+      <br>Kubernetes
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/nginx.svg" alt="Nginx" width="40" height="40" />
+      <br>Nginx
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/github-actions.svg" alt="GitHub Actions" width="40" height="40" />
+      <br>GitHub Actions
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/kafka.svg" alt="Kafka" width="40" height="40" />
+      <br>Kafka
+    </td>
+  </tr>
+</table>
+
+#### Backend as a Service (BaaS)
+
+<table align="center">
+  <tr>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/firebase.svg" alt="Firebase" width="40" height="40" />
+      <br>Firebase
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/netlify.svg" alt="Netlify" width="40" height="40" />
+      <br>Netlify
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/supabase.svg" alt="Supabase" width="40" height="40" />
+      <br>Supabase
+    </td>
+    <td align="center" width="116">
+        <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/icons/vercel.svg" alt="Vercel" width="40" height="40" />
+      <br>Vercel
+    </td>
+  </tr>
+</table>
 
 <div align="center">
 
