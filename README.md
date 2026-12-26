@@ -76,6 +76,14 @@ I am a full-stack developer with over 2 years of experience in building scalable
 
 <img src="https://www.animatedimages.org/data/media/562/animated-line-image-0184.gif" width="1920" />
 
+## **GitHub Trophies**
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/raunak0400/raunak0400/main/assets/trophies.svg" alt="GitHub Trophies: stars, commits, followers, pull requests, repositories, organizations, languages and experience" />
+</p>
+
+<img src="https://www.animatedimages.org/data/media/562/animated-line-image-0184.gif" width="1920" />
+
 ## <img src="https://media.tenor.com/q4L3wKD-P7YAAAAj/hydra-we-bhack.gif" height="30" style="margin-right: 10px; vertical-align: middle;"/> My Tech Arsenal
 
 <img src="https://www.animatedimages.org/data/media/562/animated-line-image-0184.gif" width="1920" />

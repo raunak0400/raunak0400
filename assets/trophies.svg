@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="832" height="140" viewBox="0 0 832 140" role="img" aria-labelledby="t d">
+  <title id="t">GitHub trophies for raunak0400</title>
+  <desc id="d">Stars: 21 stars (B); Commits: 1053 commits (S); Followers: 26 followers (A); Pull Requests: 23 PRs (A); Repositories: 19 repos (B); Organizations: 18 orgs (S); Languages: 6 languages (AAA); Experience: 3 years (A)</desc>
+  <clipPath id="c"><rect width="832" height="140" rx="12"/></clipPath>
+  <g clip-path="url(#c)">
+  <rect width="832" height="140" fill="#141321"/>
+  <text x="52.0" y="24" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="700" letter-spacing=".55" fill="#FE428E">STARS</text>
+  
+  <g transform="translate(20.8,33.0) scale(1.3)">
+    <linearGradient id="cup0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3A66B"/><stop offset="1" stop-color="#A2622F"/></linearGradient>
+    <path d="M13 12H7.5c-1.4 0-2.5 1.1-2.5 2.5C5 20 9 24 14.5 24.6" fill="none" stroke="#A2622F" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M35 12h5.5c1.4 0 2.5 1.1 2.5 2.5C43 20 39 24 33.5 24.6" fill="none" stroke="#A2622F" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M11 6h26v13c0 7.2-5.8 13-13 13S11 26.200 11 19z" fill="url(#cup0)"/>
+    <path d="M13.500 8.500h5c-1 9-.5 15 3.500 19.200C16.500 26 13.500 22 13.500 17z" fill="#fff" opacity=".22"/>
+    <rect x="21.500" y="31" width="5" height="6.500" fill="#A2622F"/>
+    <rect x="15" y="37" width="18" height="5.500" rx="2" fill="url(#cup0)"/>
+    <text x="24" y="19.8" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" fill="#141321">B</text>
+  </g>
+  <text x="52.0" y="109" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#A9FEF7" opacity=".9">Middle Star</text>
+  <text x="52.0" y="127" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">21 <tspan font-size="10" font-weight="500" fill="#A9FEF7" opacity=".8">stars</tspan></text>
+  <rect x="104" y="14" width="1" height="112" fill="#2B2A45"/>
+  <text x="156.0" y="24" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="700" letter-spacing=".55" fill="#FE428E">COMMITS</text>
+  
+  <g transform="translate(124.8,33.0) scale(1.3)">
+    <linearGradient id="cup1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFCF45"/><stop offset="1" stop-color="#CF8D00"/></linearGradient>
+    <path d="M13 12H7.5c-1.4 0-2.5 1.1-2.5 2.5C5 20 9 24 14.5 24.6" fill="none" stroke="#CF8D00" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M35 12h5.5c1.4 0 2.5 1.1 2.5 2.5C43 20 39 24 33.5 24.6" fill="none" stroke="#CF8D00" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M11 6h26v13c0 7.2-5.8 13-13 13S11 26.200 11 19z" fill="url(#cup1)"/>
+    <path d="M13.500 8.500h5c-1 9-.5 15 3.500 19.200C16.500 26 13.500 22 13.500 17z" fill="#fff" opacity=".22"/>
+    <rect x="21.500" y="31" width="5" height="6.500" fill="#CF8D00"/>
+    <rect x="15" y="37" width="18" height="5.500" rx="2" fill="url(#cup1)"/>
+    <text x="24" y="19.8" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" fill="#141321">S</text>
+  </g>
+  <text x="156.0" y="109" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#A9FEF7" opacity=".9">Super Committer</text>
+  <text x="156.0" y="127" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">1,053 <tspan font-size="10" font-weight="500" fill="#A9FEF7" opacity=".8">commits</tspan></text>
+  <rect x="208" y="14" width="1" height="112" fill="#2B2A45"/>
+  <text x="260.0" y="24" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="700" letter-spacing=".55" fill="#FE428E">FOLLOWERS</text>
+  
+  <g transform="translate(228.8,33.0) scale(1.3)">
+    <linearGradient id="cup2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3DCEC"/><stop offset="1" stop-color="#8A9BBA"/></linearGradient>
+    <path d="M13 12H7.5c-1.4 0-2.5 1.1-2.5 2.5C5 20 9 24 14.5 24.6" fill="none" stroke="#8A9BBA" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M35 12h5.5c1.4 0 2.5 1.1 2.5 2.5C43 20 39 24 33.5 24.6" fill="none" stroke="#8A9BBA" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M11 6h26v13c0 7.2-5.8 13-13 13S11 26.200 11 19z" fill="url(#cup2)"/>
+    <path d="M13.500 8.500h5c-1 9-.5 15 3.500 19.200C16.500 26 13.500 22 13.500 17z" fill="#fff" opacity=".22"/>
+    <rect x="21.500" y="31" width="5" height="6.500" fill="#8A9BBA"/>
+    <rect x="15" y="37" width="18" height="5.500" rx="2" fill="url(#cup2)"/>
+    <text x="24" y="19.8" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" fill="#141321">A</text>
+  </g>
+  <text x="260.0" y="109" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#A9FEF7" opacity=".9">Dynamic User</text>
+  <text x="260.0" y="127" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">26 <tspan font-size="10" font-weight="500" fill="#A9FEF7" opacity=".8">followers</tspan></text>
+  <rect x="312" y="14" width="1" height="112" fill="#2B2A45"/>
+  <text x="364.0" y="24" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="700" letter-spacing=".55" fill="#FE428E">PULL REQUESTS</text>
+  
+  <g transform="translate(332.8,33.0) scale(1.3)">
+    <linearGradient id="cup3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3DCEC"/><stop offset="1" stop-color="#8A9BBA"/></linearGradient>
+    <path d="M13 12H7.5c-1.4 0-2.5 1.1-2.5 2.5C5 20 9 24 14.5 24.6" fill="none" stroke="#8A9BBA" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M35 12h5.5c1.4 0 2.5 1.1 2.5 2.5C43 20 39 24 33.5 24.6" fill="none" stroke="#8A9BBA" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M11 6h26v13c0 7.2-5.8 13-13 13S11 26.200 11 19z" fill="url(#cup3)"/>
+    <path d="M13.500 8.500h5c-1 9-.5 15 3.500 19.200C16.500 26 13.500 22 13.500 17z" fill="#fff" opacity=".22"/>
+    <rect x="21.500" y="31" width="5" height="6.500" fill="#8A9BBA"/>
+    <rect x="15" y="37" width="18" height="5.500" rx="2" fill="url(#cup3)"/>
+    <text x="24" y="19.8" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" fill="#141321">A</text>
+  </g>
+  <text x="364.0" y="109" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#A9FEF7" opacity=".9">High Puller</text>
+  <text x="364.0" y="127" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">23 <tspan font-size="10" font-weight="500" fill="#A9FEF7" opacity=".8">PRs</tspan></text>
+  <rect x="416" y="14" width="1" height="112" fill="#2B2A45"/>
+  <text x="468.0" y="24" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="700" letter-spacing=".55" fill="#FE428E">REPOSITORIES</text>
+  
+  <g transform="translate(436.8,33.0) scale(1.3)">
+    <linearGradient id="cup4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3A66B"/><stop offset="1" stop-color="#A2622F"/></linearGradient>
+    <path d="M13 12H7.5c-1.4 0-2.5 1.1-2.5 2.5C5 20 9 24 14.5 24.6" fill="none" stroke="#A2622F" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M35 12h5.5c1.4 0 2.5 1.1 2.5 2.5C43 20 39 24 33.5 24.6" fill="none" stroke="#A2622F" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M11 6h26v13c0 7.2-5.8 13-13 13S11 26.200 11 19z" fill="url(#cup4)"/>
+    <path d="M13.500 8.500h5c-1 9-.5 15 3.500 19.200C16.500 26 13.500 22 13.500 17z" fill="#fff" opacity=".22"/>
+    <rect x="21.500" y="31" width="5" height="6.500" fill="#A2622F"/>
+    <rect x="15" y="37" width="18" height="5.500" rx="2" fill="url(#cup4)"/>
+    <text x="24" y="19.8" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" fill="#141321">B</text>
+  </g>
+  <text x="468.0" y="109" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#A9FEF7" opacity=".9">Middle Creator</text>
+  <text x="468.0" y="127" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">19 <tspan font-size="10" font-weight="500" fill="#A9FEF7" opacity=".8">repos</tspan></text>
+  <rect x="520" y="14" width="1" height="112" fill="#2B2A45"/>
+  <text x="572.0" y="24" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="700" letter-spacing=".55" fill="#FE428E">ORGANIZATIONS</text>
+  
+  <g transform="translate(540.8,33.0) scale(1.3)">
+    <linearGradient id="cup5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFCF45"/><stop offset="1" stop-color="#CF8D00"/></linearGradient>
+    <path d="M13 12H7.5c-1.4 0-2.5 1.1-2.5 2.5C5 20 9 24 14.5 24.6" fill="none" stroke="#CF8D00" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M35 12h5.5c1.4 0 2.5 1.1 2.5 2.5C43 20 39 24 33.5 24.6" fill="none" stroke="#CF8D00" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M11 6h26v13c0 7.2-5.8 13-13 13S11 26.200 11 19z" fill="url(#cup5)"/>
+    <path d="M13.500 8.500h5c-1 9-.5 15 3.500 19.200C16.500 26 13.500 22 13.500 17z" fill="#fff" opacity=".22"/>
+    <rect x="21.500" y="31" width="5" height="6.500" fill="#CF8D00"/>
+    <rect x="15" y="37" width="18" height="5.500" rx="2" fill="url(#cup5)"/>
+    <text x="24" y="19.8" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" fill="#141321">S</text>
+  </g>
+  <text x="572.0" y="109" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#A9FEF7" opacity=".9">Networker</text>
+  <text x="572.0" y="127" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">18 <tspan font-size="10" font-weight="500" fill="#A9FEF7" opacity=".8">orgs</tspan></text>
+  <rect x="624" y="14" width="1" height="112" fill="#2B2A45"/>
+  <text x="676.0" y="24" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="700" letter-spacing=".55" fill="#FE428E">LANGUAGES</text>
+  
+  <g transform="translate(644.8,33.0) scale(1.3)">
+    <linearGradient id="cup6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF3FB"/><stop offset="1" stop-color="#A9B8D2"/></linearGradient>
+    <path d="M13 12H7.5c-1.4 0-2.5 1.1-2.5 2.5C5 20 9 24 14.5 24.6" fill="none" stroke="#A9B8D2" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M35 12h5.5c1.4 0 2.5 1.1 2.5 2.5C43 20 39 24 33.5 24.6" fill="none" stroke="#A9B8D2" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M11 6h26v13c0 7.2-5.8 13-13 13S11 26.200 11 19z" fill="url(#cup6)"/>
+    <path d="M13.500 8.500h5c-1 9-.5 15 3.500 19.200C16.500 26 13.500 22 13.500 17z" fill="#fff" opacity=".22"/>
+    <rect x="21.500" y="31" width="5" height="6.500" fill="#A9B8D2"/>
+    <rect x="15" y="37" width="18" height="5.500" rx="2" fill="url(#cup6)"/>
+    <text x="24" y="19.4" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#141321">AAA</text>
+  </g>
+  <text x="676.0" y="109" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#A9FEF7" opacity=".9">Ultra Polyglot</text>
+  <text x="676.0" y="127" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">6 <tspan font-size="10" font-weight="500" fill="#A9FEF7" opacity=".8">languages</tspan></text>
+  <rect x="728" y="14" width="1" height="112" fill="#2B2A45"/>
+  <text x="780.0" y="24" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="700" letter-spacing=".55" fill="#FE428E">EXPERIENCE</text>
+  
+  <g transform="translate(748.8,33.0) scale(1.3)">
+    <linearGradient id="cup7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3DCEC"/><stop offset="1" stop-color="#8A9BBA"/></linearGradient>
+    <path d="M13 12H7.5c-1.4 0-2.5 1.1-2.5 2.5C5 20 9 24 14.5 24.6" fill="none" stroke="#8A9BBA" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M35 12h5.5c1.4 0 2.5 1.1 2.5 2.5C43 20 39 24 33.5 24.6" fill="none" stroke="#8A9BBA" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M11 6h26v13c0 7.2-5.8 13-13 13S11 26.200 11 19z" fill="url(#cup7)"/>
+    <path d="M13.500 8.500h5c-1 9-.5 15 3.500 19.200C16.500 26 13.500 22 13.500 17z" fill="#fff" opacity=".22"/>
+    <rect x="21.500" y="31" width="5" height="6.500" fill="#8A9BBA"/>
+    <rect x="15" y="37" width="18" height="5.500" rx="2" fill="url(#cup7)"/>
+    <text x="24" y="19.8" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" fill="#141321">A</text>
+  </g>
+  <text x="780.0" y="109" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#A9FEF7" opacity=".9">Regular</text>
+  <text x="780.0" y="127" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">3 <tspan font-size="10" font-weight="500" fill="#A9FEF7" opacity=".8">years</tspan></text>
+  </g>
+  <rect x=".5" y=".5" width="831" height="139" rx="11.5" fill="none" stroke="#2B2A45"/>
+</svg>

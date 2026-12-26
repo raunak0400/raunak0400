@@ -1,0 +1,40 @@
+name: Update GitHub Trophies
+
+# Regenerates assets/trophies.svg from public GitHub data, so the README never depends on a
+# third-party trophy service. Runs daily and can be started by hand from the Actions tab.
+on:
+  schedule:
+    - cron: "30 6 * * *"   # 06:30 UTC, after the 3D contribution graph job
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  trophies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate trophies
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: python scripts/generate_trophies.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/trophies.svg
+          if git diff --cached --quiet; then
+            echo "Trophies unchanged."
+          else
+            git commit -m "chore: update GitHub trophies"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
