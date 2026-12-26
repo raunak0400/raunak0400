@@ -50,6 +50,13 @@ I am a full-stack developer with over 2 years of experience in building scalable
   > *They say I'm a master, that my logic is sound —*
   > *but in the code of my heart, a bug is profound."*
 
+<br>
+
+<div align="center">
+  <a href="https://raunak0400.vercel.app/redirect">
+    <img src="https://raunak0400.vercel.app/api/orchestrator?background_type=blur_dark&border_color=ffffff" alt="Now Playing" />
+  </a>
+</div>
 
 <img src="https://www.animatedimages.org/data/media/562/animated-line-image-0184.gif" width="1920" />
 
