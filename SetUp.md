@@ -2,7 +2,7 @@
 
 This project supports two music services: **Spotify** and **Last.fm**. You only need to configure one of them.
 
-- If **both** are configured, Spotify takes priority.
+- If **both** are configured, Last.fm takes priority (it works with a free Spotify account via scrobbling).
 - If only **Spotify** is configured, Spotify will be used.
 - If only **Last.fm** is configured, Last.fm will be used.
 

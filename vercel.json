@@ -7,11 +7,6 @@
   ],
   "routes": [
     {
-      "src": "/redirect",
-      "dest": "https://open.spotify.com/user/raunak0400",
-      "status": 302
-    },
-    {
       "src": "/(.*)",
       "dest": "api/orchestrator.py"
     }

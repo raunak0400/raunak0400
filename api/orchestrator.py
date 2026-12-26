@@ -546,8 +546,9 @@ def get_active_service() -> Tuple[str, Any]:
     """
     Determine which music service to use based on environment variables.
     
-    Returns 'spotify' if Spotify is configured, 'lastfm' if Last.fm is configured.
-    Defaults to Spotify if both are configured.
+    Returns 'lastfm' if Last.fm is configured, otherwise 'spotify' if Spotify is configured.
+    Last.fm wins when both are configured: it works with a free Spotify account (via scrobbling),
+    whereas the Spotify API needs the app owner to have Premium.
     
     Returns:
         Tuple of (service_name, service_module)
@@ -558,10 +559,10 @@ def get_active_service() -> Tuple[str, Any]:
     # Import here to avoid circular imports
     from . import lastfm, spotify
 
-    if spotify.is_configured():
-        return ("spotify", spotify)
-    elif lastfm.is_configured():
+    if lastfm.is_configured():
         return ("lastfm", lastfm)
+    elif spotify.is_configured():
+        return ("spotify", spotify)
     else:
         raise ServiceNotConfiguredError()
 
@@ -675,8 +676,13 @@ def showcase_page() -> Response:
 @app.route("/redirect")
 def redirect_to_song() -> Response:
     """Redirect to the currently playing song."""
-    # Default fallback URL
-    fallback_url = "https://open.spotify.com/user/raunak0400"
+    # Default fallback URL: the Last.fm profile when Last.fm is the active service
+    from .config import lastfm_config
+
+    if lastfm_config.is_configured():
+        fallback_url = f"https://www.last.fm/user/{lastfm_config.username}"
+    else:
+        fallback_url = "https://open.spotify.com/user/raunak0400"
 
     try:
         service_name, service = get_active_service()
