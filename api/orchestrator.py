@@ -1,7 +1,7 @@
 """
 Orchestrator module - handles the main Flask app, routing, and SVG generation.
 
-Abstracts away the core functionality from the music service providers (Spotify, Last.fm).
+Abstracts away the core functionality from the music service providers (ListenBrainz, Last.fm, Spotify).
 """
 
 from __future__ import annotations
@@ -546,9 +546,9 @@ def get_active_service() -> Tuple[str, Any]:
     """
     Determine which music service to use based on environment variables.
     
-    Returns 'lastfm' if Last.fm is configured, otherwise 'spotify' if Spotify is configured.
-    Last.fm wins when both are configured: it works with a free Spotify account (via scrobbling),
-    whereas the Spotify API needs the app owner to have Premium.
+    Order of preference: ListenBrainz, then Last.fm, then Spotify. ListenBrainz and Last.fm are
+    free and work with any free scrobbler, whereas the Spotify API needs the app owner to have
+    Premium. ListenBrainz comes first because reading a public profile needs no API key at all.
     
     Returns:
         Tuple of (service_name, service_module)
@@ -557,9 +557,11 @@ def get_active_service() -> Tuple[str, Any]:
         ServiceNotConfiguredError: If no service is configured
     """
     # Import here to avoid circular imports
-    from . import lastfm, spotify
+    from . import lastfm, listenbrainz, spotify
 
-    if lastfm.is_configured():
+    if listenbrainz.is_configured():
+        return ("listenbrainz", listenbrainz)
+    elif lastfm.is_configured():
         return ("lastfm", lastfm)
     elif spotify.is_configured():
         return ("spotify", spotify)
@@ -677,9 +679,11 @@ def showcase_page() -> Response:
 def redirect_to_song() -> Response:
     """Redirect to the currently playing song."""
     # Default fallback URL: the Last.fm profile when Last.fm is the active service
-    from .config import lastfm_config
+    from .config import lastfm_config, listenbrainz_config
 
-    if lastfm_config.is_configured():
+    if listenbrainz_config.is_configured():
+        fallback_url = f"https://listenbrainz.org/user/{listenbrainz_config.username}/"
+    elif lastfm_config.is_configured():
         fallback_url = f"https://www.last.fm/user/{lastfm_config.username}"
     else:
         fallback_url = "https://open.spotify.com/user/raunak0400"

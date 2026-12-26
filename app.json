@@ -17,6 +17,10 @@
             "description": "Spotify application client secret (required for Spotify)",
             "required": false
         },
+        "LISTENBRAINZ_USERNAME": {
+            "description": "ListenBrainz username (free, no API key needed; takes priority over Last.fm and Spotify)",
+            "required": false
+        },
         "LAST_FM_API_KEY": {
             "description": "Last.fm API key (required for Last.fm)",
             "required": false

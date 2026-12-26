@@ -1,10 +1,23 @@
 # Set Up
 
-This project supports two music services: **Spotify** and **Last.fm**. You only need to configure one of them.
+This project supports three music services: **ListenBrainz**, **Last.fm** and **Spotify**. You only need to configure one of them.
 
-- If **both** are configured, Last.fm takes priority (it works with a free Spotify account via scrobbling).
-- If only **Spotify** is configured, Spotify will be used.
-- If only **Last.fm** is configured, Last.fm will be used.
+- If several are configured, the order of priority is **ListenBrainz → Last.fm → Spotify**.
+- ListenBrainz and Last.fm work with any free scrobbler; the Spotify API needs the app owner to have Premium.
+
+## Free option: ListenBrainz (no API key, no Premium, no cost)
+
+[ListenBrainz](https://listenbrainz.org) is a free, open-source listening-history service from the non-profit
+MetaBrainz Foundation. The widget only reads your **public** profile, so there is nothing secret to configure.
+
+1. Create a free account at <https://listenbrainz.org> (keep the profile public, which is the default).
+2. Send your listens to it with any free scrobbler, for example:
+   - the [Web Scrobbler](https://web-scrobbler.com) browser extension (YouTube Music, Spotify Web Player, SoundCloud, ...),
+   - a desktop/mobile player or scrobbler app with ListenBrainz support,
+   - or *Connect to Spotify* on the ListenBrainz "Connect services" page, if your Spotify account allows it.
+3. Set one environment variable (locally in `.env`, and in your Vercel project settings):
+   - `LISTENBRAINZ_USERNAME` - your ListenBrainz username
+4. Redeploy. If nothing is playing, the widget shows your most recent listen.
 
 ## Quick Start (Local Development)
 
