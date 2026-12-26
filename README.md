@@ -17,7 +17,7 @@ Full-Stack Developer (Backend-Centric) | DevOps Engineer | Open-Source Contribut
 
 <div align="center">
 
-I am a full-stack developer with over 2 years of experience in building scalable and efficient web applications. I have a strong background in both frontend and backend technologies, and I am passionate about creating seamless user experiences. I am a firm believer in the power of open-source and I actively contribute to various projects.
+<h6 align="center">Hello, I am Raunak Jha, a  Full Stack Software Engineer based in Ahmedabad, India. I specialize in developing creative, user-friendly, responsive, and minimalistic websites and web applications using modern technologies. I am passionate about crafting efficient and scalable solutions & collaborative environments. Feel free to connect with me to discuss exciting opportunities or potential collaborations.</h6>
 
 </div>
 <div align="center">
