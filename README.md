@@ -22,17 +22,17 @@ Full-Stack Developer (Backend-Centric) | DevOps Engineer | Open-Source Contribut
 </div>
 <div align="center">
   <a href="https://drive.google.com/file/d/1B3vdUeGqCTcdR1TwmGHY1RGBEUtUWHr5/view?usp=sharing" target="_blank">
-    <img src="https://img.shields.io/badge/Resume-Download-2ea44f?style=for-the-badge&logo=adobeacrobatreader" alt="Download Resume">
+    <img src="https://img.shields.io/badge/Resume-Download-blue?style=for-the-badge&logo=adobeacrobatreader" alt="Download Resume">
   </a>
 </div>
 
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Poppins&size=22&pause=1000&color=FFDD00&width=435&lines=Full-Stack%20Dev;Building%20scalable%20apps;Efficient%20applications;Open%20to%20collaboration;Let's%20build%20together!&center=true&vCenter=true&repeat=true" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.herokuapp.com?font=Fira%20Code&size=22&pause=1000&color=8A2BE2&width=435&lines=Full-Stack%20Dev;Building%20scalable%20apps;Efficient%20applications;Open%20to%20collaboration;Let's%20build%20together!&center=true&vCenter=true&repeat=true" alt="Typing SVG" />
 </p>
 
 <a href="https://www.buymeacoffee.com/raunak0400"><img align="right" src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" width="200" height="56" alt="Buy Me a Coffee" /></a>
 
-![Profile views](https://komarev.com/ghpvc/?username=raunak0400&label=Profile%20Views&color=FF7F50&style=flat) [![wakatime](https://wakatime.com/badge/user/b0e62fd5-64f1-422f-ba63-28e1785afd6c.svg?color=FF7F50)](https://wakatime.com/@b0e62fd5-64f1-422f-ba63-28e1785afd6c)
+![Profile views](https://komarev.com/ghpvc/?username=raunak0400&label=Profile%20Views&color=blueviolet&style=flat) [![wakatime](https://wakatime.com/badge/user/b0e62fd5-64f1-422f-ba63-28e1785afd6c.svg)](https://wakatime.com/@b0e62fd5-64f1-422f-ba63-28e1785afd6c)
 
 
 
