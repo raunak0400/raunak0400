@@ -4,54 +4,25 @@ Data collection for scripts/generate_dashboard.py — everything comes from the 
 Kept separate from the renderer so the drawing code can be re-run from saved JSON without
 spending API quota (see --from-json in generate_dashboard.py).
 
-Search API quota is 30 requests/minute with a token and 10/minute without one, so search calls
-are throttled to stay under it.
+The last run's numbers are cached in assets/dashboard-data.json. Old months barely change, so each
+run only asks for the newest two months plus two older ones in rotation (every month is re-read
+about every 11 days). That is roughly 20 search calls a day instead of 100. Anything GitHub will
+not answer keeps its cached value.
 """
 from __future__ import annotations
 
-import json
-import os
 import re
-import time
-import urllib.error
-import urllib.request
 from datetime import date, timedelta
 
-API = "https://api.github.com"
-TOKEN = os.environ.get("GITHUB_TOKEN")
-SEARCH_PAUSE = 2.2 if TOKEN else 6.6      # seconds between search calls
+from github_api import ApiError, get, request, search, warn
+
 MONTHS = 24
+NEWEST = 2          # months re-read on every run
+ROTATING = 2        # older months re-read on every run
 
-
-def _request(path: str):
-    headers = {"User-Agent": "profile-dashboard", "Accept": "application/vnd.github+json"}
-    if TOKEN:
-        headers["Authorization"] = f"Bearer {TOKEN}"
-    req = urllib.request.Request(path if path.startswith("http") else API + path, headers=headers)
-    try:
-        return urllib.request.urlopen(req, timeout=40)
-    except urllib.error.HTTPError as exc:
-        raise SystemExit(f"GitHub API error {exc.code} for {path}: {exc.read()[:200]!r}")
-    except Exception as exc:
-        raise SystemExit(f"GitHub API request failed for {path}: {exc}")
-
-
-def get(path: str):
-    with _request(path) as r:
-        return json.load(r)
-
-
-_last_search = 0.0
-
-
-def search(path: str):
-    """Search API call, throttled to the per-minute quota."""
-    global _last_search
-    wait = SEARCH_PAUSE - (time.time() - _last_search)
-    if wait > 0:
-        time.sleep(wait)
-    _last_search = time.time()
-    return get(path)
+# every key the renderer needs
+REQUIRED = ("starred", "stars_earned", "contributed_to", "pull_requests", "lines_added",
+            "lines_removed", "issues", "code_reviews", "languages")
 
 
 def month_starts(n: int) -> list[date]:
@@ -72,9 +43,18 @@ def month_range(start: date) -> str:
     return f"{start.isoformat()}..{(nxt - timedelta(days=1)).isoformat()}"
 
 
-def collect(user: str) -> dict:
-    profile = get(f"/users/{user}")
+def count(path: str, previous: int | None = None) -> int:
+    res = search(path)
+    n = res["total_count"]
+    if res.get("incomplete_results") and previous is not None:
+        return max(n, previous)         # GitHub cut the search short, so n may be too low
+    return n
 
+
+# --------------------------------------------------------------------------- #
+# Each function below updates `data` in place. If it raises, data keeps the cached values.
+# --------------------------------------------------------------------------- #
+def add_repos(user: str, data: dict) -> None:
     repos, page = [], 1
     while True:
         chunk = get(f"/users/{user}/repos?per_page=100&type=owner&page={page}")
@@ -82,21 +62,31 @@ def collect(user: str) -> dict:
         if len(chunk) < 100:
             break
         page += 1
-    own = [r for r in repos if not r["fork"]]
-
-    # starred repos: read the page count from the Link header of a 1-per-page request
-    with _request(f"/users/{user}/starred?per_page=1") as r:
-        link = r.headers.get("Link", "")
-        first = json.load(r)
-    m = re.search(r'[?&]page=(\d+)>; rel="last"', link)
-    starred = int(m.group(1)) if m else len(first)
+    data["stars_earned"] = sum(r["stargazers_count"] for r in repos if not r["fork"])
 
     langs: dict[str, int] = {}
-    for r in own:
-        for name, n in get(f"/repos/{user}/{r['name']}/languages").items():
+    for r in repos:
+        if r["fork"]:
+            continue
+        try:
+            found = get(f"/repos/{user}/{r['name']}/languages")
+        except ApiError as exc:
+            if exc.status in (404, 451):        # repo vanished since it was listed
+                continue
+            raise
+        for name, n in found.items():
             langs[name] = langs.get(name, 0) + n
+    data["languages"] = langs
 
-    # pull requests authored by the user (public), with the repo each went to
+
+def add_starred(user: str, data: dict) -> None:
+    # read the page count from the Link header of a 1-per-page request
+    first, headers = request(f"/users/{user}/starred?per_page=1")
+    m = re.search(r'[?&]page=(\d+)>; rel="last"', headers.get("Link", ""))
+    data["starred"] = int(m.group(1)) if m else len(first)
+
+
+def add_pull_requests(user: str, data: dict) -> None:
     prs, page = [], 1
     while True:
         res = search(f"/search/issues?q=author:{user}+type:pr&per_page=100&page={page}")
@@ -104,48 +94,93 @@ def collect(user: str) -> dict:
         if len(prs) >= res["total_count"] or len(res["items"]) < 100 or page >= 10:
             break
         page += 1
-    pr_total = res["total_count"]
+    data["pull_requests"] = res["total_count"]
+    data["contributed_repos"] = sorted({
+        repo for repo in (p["repository_url"].split("/repos/")[1] for p in prs)
+        if not repo.lower().startswith(user.lower() + "/")})
+    data["contributed_to"] = len(data["contributed_repos"])
 
-    issues_total = search(f"/search/issues?q=author:{user}+type:issue&per_page=1")["total_count"]
-    reviews_total = search(f"/search/issues?q=reviewed-by:{user}+type:pr+-author:{user}&per_page=1")["total_count"]
+    # lines changed by merged pull requests; a merged PR never changes, so each is read only once
+    merged = [p["pull_request"]["url"] for p in prs if p.get("pull_request", {}).get("merged_at")]
+    lines = dict(data.get("pr_lines", {}))
+    data["pr_lines"] = lines                    # keeps whatever was read even if a later one fails
+    for url in merged:
+        if url not in lines:
+            try:
+                d = get(url)
+                lines[url] = [d.get("additions", 0), d.get("deletions", 0)]
+            except ApiError as exc:
+                if exc.status not in (404, 410, 451):
+                    raise
+                lines[url] = [0, 0]             # gone for good
+    data["merged_prs"] = len(merged)
+    data["lines_added"] = sum(lines[url][0] for url in merged)
+    data["lines_removed"] = sum(lines[url][1] for url in merged)
 
-    contributed = sorted({p["repository_url"].split("/repos/")[1] for p in prs
-                          if not p["repository_url"].split("/repos/")[1].lower().startswith(user.lower() + "/")})
 
-    # lines changed by merged pull requests
-    added = removed = merged = 0
-    for p in prs:
-        if p.get("pull_request", {}).get("merged_at"):
-            d = get(p["pull_request"]["url"])
-            added += d.get("additions", 0)
-            removed += d.get("deletions", 0)
-            merged += 1
+def add_issues(user: str, data: dict) -> None:
+    data["issues"] = count(f"/search/issues?q=author:{user}+type:issue&per_page=1", data.get("issues"))
 
-    # monthly activity for the chart
-    months = month_starts(MONTHS)
-    series = {"commits": [], "pull_requests": [], "issues": [], "reviews": []}
-    for start in months:
-        rng = month_range(start)
-        series["commits"].append(search(f"/search/commits?q=author:{user}+author-date:{rng}&per_page=1")["total_count"])
-        series["pull_requests"].append(search(f"/search/issues?q=author:{user}+type:pr+created:{rng}&per_page=1")["total_count"])
-        series["issues"].append(search(f"/search/issues?q=author:{user}+type:issue+created:{rng}&per_page=1")["total_count"])
-        series["reviews"].append(0 if reviews_total == 0 else
-                                 search(f"/search/issues?q=reviewed-by:{user}+type:pr+-author:{user}+updated:{rng}&per_page=1")["total_count"])
 
-    return {
-        "login": user,
-        "starred": starred,
-        "stars_earned": sum(r["stargazers_count"] for r in own),
-        "contributed_to": len(contributed),
-        "contributed_repos": contributed,
-        "pull_requests": pr_total,
-        "merged_prs": merged,
-        "lines_added": added,
-        "lines_removed": removed,
-        "issues": issues_total,
-        "code_reviews": reviews_total,
-        "languages": langs,
-        "months": [m.isoformat() for m in months],
-        "series": series,
-        "created_at": profile["created_at"],
+def add_reviews(user: str, data: dict) -> None:
+    data["code_reviews"] = count(f"/search/issues?q=reviewed-by:{user}+type:pr+-author:{user}&per_page=1",
+                                 data.get("code_reviews"))
+
+
+def add_activity(user: str, data: dict, previous: dict) -> list[str]:
+    """Monthly series for the chart. Returns the names of series that still have gaps."""
+    queries = {
+        "commits": "/search/commits?q=author:{u}+author-date:{r}",
+        "pull_requests": "/search/issues?q=author:{u}+type:pr+created:{r}",
+        "issues": "/search/issues?q=author:{u}+type:issue+created:{r}",
+        "reviews": "/search/issues?q=reviewed-by:{u}+type:pr+-author:{u}+updated:{r}",
     }
+    months = month_starts(MONTHS)
+    keys = [m.isoformat() for m in months]
+
+    cached = {name: {month: value
+                     for month, value in zip(previous.get("months", []),
+                                             previous.get("series", {}).get(name, []))
+                     if value is not None}
+              for name in queries}
+    if data.get("code_reviews") == 0:
+        cached["reviews"] = dict.fromkeys(keys, 0)
+
+    older = months[:-NEWEST]
+    turn = date.today().toordinal() * ROTATING
+    due = set(months[-NEWEST:]) | {older[(turn + i) % len(older)] for i in range(ROTATING)}
+
+    wanted = [(name, m) for name in queries for m in months
+              if not (name == "reviews" and data.get("code_reviews") == 0)
+              and (m in due or m.isoformat() not in cached[name])]
+    wanted.sort(key=lambda item: item[1].isoformat() in cached[item[0]])    # fill gaps first
+
+    failed = []
+    for name, m in wanted:
+        path = queries[name].format(u=user, r=month_range(m)) + "&per_page=1"
+        try:
+            cached[name][m.isoformat()] = count(path, cached[name].get(m.isoformat()))
+        except ApiError as exc:
+            failed.append(f"{name} {m:%b %Y}: {exc}")
+    if failed:
+        warn(f"{len(failed)} monthly values not refreshed, first one: {failed[0]}")
+
+    data["months"] = keys
+    data["series"] = {name: [cached[name].get(k) for k in keys] for name in queries}
+    return [name for name, values in data["series"].items() if None in values]
+
+
+def collect(user: str, previous: dict | None = None) -> tuple[dict, list[str]]:
+    """Return (data, missing). `missing` lists values that have neither a fresh nor a cached number."""
+    previous = previous or {}
+    data = dict(previous)
+    data["login"] = user
+
+    for step in (add_repos, add_starred, add_pull_requests, add_issues, add_reviews):
+        try:
+            step(user, data)
+        except ApiError as exc:
+            warn(f"{step.__name__[4:]} not refreshed: {exc}")
+
+    gaps = add_activity(user, data, previous)
+    return data, [key for key in REQUIRED if key not in data] + gaps

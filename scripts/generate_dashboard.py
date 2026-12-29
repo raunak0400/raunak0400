@@ -9,14 +9,16 @@ and written into the repo as a plain SVG, refreshed daily by .github/workflows/d
 third-party service can shut it down.
 
 Icons are GitHub Octicons (MIT, see scripts/_octicons.py). Standard library only.
-Set GITHUB_TOKEN to raise the API rate limit (the workflow does). If any API call fails the
-existing SVG is left untouched and the script exits non-zero.
+Set GITHUB_TOKEN to raise the API rate limit (the workflow does). API calls that fail are retried,
+then fall back to the numbers cached in assets/dashboard-data.json. In GitHub Actions the script
+never fails the run: the worst case is that the existing SVG stays and the run shows a warning.
 
 Usage:   python scripts/generate_dashboard.py                        # user defaults to raunak0400
          GH_USER=someone python scripts/generate_dashboard.py
          python scripts/generate_dashboard.py --save-json stats.json  # also keep the fetched data
          python scripts/generate_dashboard.py --from-json stats.json  # re-render with no API calls
          python scripts/generate_dashboard.py --from-json s.json --out preview.svg
+         python scripts/generate_dashboard.py --cache other.json    # use another cache file
 """
 from __future__ import annotations
 
@@ -24,12 +26,14 @@ import json
 import math
 import os
 import sys
+import traceback
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _octicons import ICONS  # noqa: E402
+from github_api import warn  # noqa: E402
 
 USER = os.environ.get("GH_USER", "raunak0400")
 
@@ -199,24 +203,44 @@ def build(data: dict) -> str:
 """
 
 
+def load_cache(path: Path) -> dict | None:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, dict) and data.get("login") == USER else None
+
+
 def main() -> None:
     args = sys.argv[1:]
+    assets = Path(__file__).resolve().parent.parent / "assets"
     if "--from-json" in args:
         data = json.loads(Path(args[args.index("--from-json") + 1]).read_text(encoding="utf-8"))
     else:
         from dashboard_data import collect
-        data = collect(USER)
+        cache = Path(args[args.index("--cache") + 1]) if "--cache" in args else assets / "dashboard-data.json"
+        data, missing = collect(USER, load_cache(cache))
+        cache.parent.mkdir(parents=True, exist_ok=True)     # saved even if partial: the next run continues
+        cache.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        if missing:
+            warn(f"Dashboard kept as it is, no value yet for: {', '.join(missing)}")
+            return
     if "--save-json" in args:
         Path(args[args.index("--save-json") + 1]).write_text(json.dumps(data, indent=1), encoding="utf-8")
 
     svg = build(data)
     ET.fromstring(svg)  # fail loudly (before touching the file) if it is not well-formed XML
-    out = (Path(args[args.index("--out") + 1]) if "--out" in args
-           else Path(__file__).resolve().parent.parent / "assets" / "dashboard.svg")
+    out = Path(args[args.index("--out") + 1]) if "--out" in args else assets / "dashboard.svg"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(svg, encoding="utf-8")
     print(f"wrote {out} ({len(svg) / 1024:.1f} KB) for @{data['login']}")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        main()
+    except Exception as exc:
+        if os.environ.get("GITHUB_ACTIONS") != "true":
+            raise
+        traceback.print_exc()
+        warn(f"Dashboard not refreshed, the last good one stays: {exc}")
