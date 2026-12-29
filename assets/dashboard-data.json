@@ -1,0 +1,252 @@
+{
+ "code_reviews": 0,
+ "contributed_repos": [
+  "Shpota/github-activity-generator",
+  "calcom/cal.diy",
+  "emmabostian/developer-portfolios",
+  "ghostmkg/dsa-code",
+  "microsoft/terminal",
+  "raunak1812/MCP_SERVER"
+ ],
+ "contributed_to": 6,
+ "issues": 22,
+ "languages": {
+  "Batchfile": 19177,
+  "C++": 12472,
+  "CSS": 888792,
+  "Dockerfile": 17239,
+  "Go": 1260336,
+  "HTML": 297258,
+  "JavaScript": 2134841,
+  "Jinja": 17032,
+  "Liquid": 1981298,
+  "Makefile": 11182,
+  "Nix": 2560,
+  "PowerShell": 799,
+  "Procfile": 69,
+  "Python": 1339305,
+  "Shell": 75151,
+  "TypeScript": 2614157
+ },
+ "lines_added": 14112,
+ "lines_removed": 2949,
+ "login": "raunak0400",
+ "merged_prs": 20,
+ "months": [
+  "2025-01-01",
+  "2025-02-01",
+  "2025-03-01",
+  "2025-04-01",
+  "2025-05-01",
+  "2025-06-01",
+  "2025-07-01",
+  "2025-08-01",
+  "2025-09-01",
+  "2025-10-01",
+  "2025-11-01",
+  "2025-12-01",
+  "2026-01-01",
+  "2026-02-01",
+  "2026-03-01",
+  "2026-04-01",
+  "2026-05-01",
+  "2026-06-01",
+  "2026-07-01",
+  "2026-08-01",
+  "2026-09-01",
+  "2026-10-01",
+  "2026-11-01",
+  "2026-12-01"
+ ],
+ "pr_lines": {
+  "https://api.github.com/repos/emmabostian/developer-portfolios/pulls/2604": [
+   1,
+   0
+  ],
+  "https://api.github.com/repos/emmabostian/developer-portfolios/pulls/3108": [
+   2,
+   1
+  ],
+  "https://api.github.com/repos/ghostmkg/dsa-code/pulls/1066": [
+   109,
+   0
+  ],
+  "https://api.github.com/repos/raunak0400/Expense-tracker/pulls/1": [
+   153,
+   42
+  ],
+  "https://api.github.com/repos/raunak0400/Expense-tracker/pulls/2": [
+   1,
+   1
+  ],
+  "https://api.github.com/repos/raunak0400/MCP_SERVER/pulls/1": [
+   1,
+   0
+  ],
+  "https://api.github.com/repos/raunak0400/Nullpoint-x-ITNU/pulls/2": [
+   0,
+   0
+  ],
+  "https://api.github.com/repos/raunak0400/OCR/pulls/1": [
+   2112,
+   335
+  ],
+  "https://api.github.com/repos/raunak1812/MCP_SERVER/pulls/1": [
+   410,
+   0
+  ],
+  "https://api.github.com/repos/raunak1812/MCP_SERVER/pulls/10": [
+   214,
+   2506
+  ],
+  "https://api.github.com/repos/raunak1812/MCP_SERVER/pulls/12": [
+   1,
+   0
+  ],
+  "https://api.github.com/repos/raunak1812/MCP_SERVER/pulls/13": [
+   2,
+   0
+  ],
+  "https://api.github.com/repos/raunak1812/MCP_SERVER/pulls/2": [
+   528,
+   1
+  ],
+  "https://api.github.com/repos/raunak1812/MCP_SERVER/pulls/3": [
+   1509,
+   3
+  ],
+  "https://api.github.com/repos/raunak1812/MCP_SERVER/pulls/4": [
+   604,
+   0
+  ],
+  "https://api.github.com/repos/raunak1812/MCP_SERVER/pulls/5": [
+   196,
+   0
+  ],
+  "https://api.github.com/repos/raunak1812/MCP_SERVER/pulls/6": [
+   287,
+   2
+  ],
+  "https://api.github.com/repos/raunak1812/MCP_SERVER/pulls/7": [
+   2484,
+   1
+  ],
+  "https://api.github.com/repos/raunak1812/MCP_SERVER/pulls/8": [
+   1352,
+   5
+  ],
+  "https://api.github.com/repos/raunak1812/MCP_SERVER/pulls/9": [
+   4146,
+   52
+  ]
+ },
+ "pull_requests": 23,
+ "series": {
+  "commits": [
+   11,
+   6,
+   46,
+   30,
+   24,
+   31,
+   128,
+   56,
+   88,
+   65,
+   27,
+   31,
+   81,
+   52,
+   61,
+   52,
+   79,
+   57,
+   16,
+   43,
+   150,
+   104,
+   46,
+   83
+  ],
+  "issues": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   22,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "pull_requests": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   2,
+   12,
+   0,
+   2,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   0,
+   0
+  ],
+  "reviews": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "starred": 4,
+ "stars_earned": 21
+}
