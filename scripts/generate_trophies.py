@@ -14,7 +14,8 @@ GitHub data and writes a plain SVG into the repo (refreshed daily by .github/wor
 trophies.yml), so nothing can break remotely.
 
 Standard library only. Set GITHUB_TOKEN to raise the API rate limit (the workflow does).
-If any API call fails the existing SVG is left untouched and the script exits non-zero.
+API calls that fail are retried. In GitHub Actions the script never fails the run: the worst case is
+that the existing SVG stays and the run shows a warning.
 
 Usage:   python scripts/generate_trophies.py                       # user defaults to raunak0400
          GH_USER=someone python scripts/generate_trophies.py
@@ -27,8 +28,7 @@ from __future__ import annotations
 import json
 import os
 import sys
-import urllib.error
-import urllib.request
+import traceback
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
@@ -36,10 +36,9 @@ from xml.sax.saxutils import escape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _trophy_art import CUP_PATHS, LAUREL_PATHS, LAUREL_TRANSFORM  # noqa: E402
+from github_api import get, search, warn  # noqa: E402
 
 USER = os.environ.get("GH_USER", "raunak0400")
-TOKEN = os.environ.get("GITHUB_TOKEN")
-API = "https://api.github.com"
 
 RANKS = ["C", "B", "A", "AA", "AAA", "S", "SS", "SSS"]
 S_INDEX = RANKS.index("S")
@@ -88,20 +87,6 @@ PANEL, MARGIN = 110, 4
 # --------------------------------------------------------------------------- #
 # Data
 # --------------------------------------------------------------------------- #
-def get(path: str):
-    headers = {"User-Agent": "profile-trophies", "Accept": "application/vnd.github+json"}
-    if TOKEN:
-        headers["Authorization"] = f"Bearer {TOKEN}"
-    req = urllib.request.Request(API + path, headers=headers)
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.load(r)
-    except urllib.error.HTTPError as exc:
-        raise SystemExit(f"GitHub API error {exc.code} for {path}: {exc.read()[:200]!r}")
-    except Exception as exc:
-        raise SystemExit(f"GitHub API request failed for {path}: {exc}")
-
-
 def collect() -> dict:
     user = get(f"/users/{USER}")
     repos, page = [], 1
@@ -117,11 +102,11 @@ def collect() -> dict:
             langs.update(get(f"/repos/{USER}/{r['name']}/languages").keys())
     return {
         "followers": user["followers"],
-        "prs": get(f"/search/issues?q=author:{USER}+type:pr&per_page=1")["total_count"],
+        "prs": search(f"/search/issues?q=author:{USER}+type:pr&per_page=1")["total_count"],
         "stars": sum(r["stargazers_count"] for r in repos),
         "repos": user["public_repos"],
-        "commits": get(f"/search/commits?q=author:{USER}&per_page=1")["total_count"],
-        "issues": get(f"/search/issues?q=author:{USER}+type:issue&per_page=1")["total_count"],
+        "commits": search(f"/search/commits?q=author:{USER}&per_page=1")["total_count"],
+        "issues": search(f"/search/issues?q=author:{USER}+type:issue&per_page=1")["total_count"],
         "langs": len(langs),
         "lang_names": sorted(langs),
         "created_at": user["created_at"],
@@ -322,4 +307,10 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        main()
+    except Exception as exc:
+        if os.environ.get("GITHUB_ACTIONS") != "true":
+            raise
+        traceback.print_exc()
+        warn(f"Trophies not refreshed, the last good ones stay: {exc}")
