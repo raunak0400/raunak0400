@@ -14,28 +14,35 @@ permissions:
 jobs:
   dashboard:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Never turn the run red. If something outside this repo breaks, the committed card simply stays
+    # as last generated and the reason is shown as a warning on the run page.
+    continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      - uses: actions/checkout@v7
 
       - name: Generate dashboard
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USER: ${{ github.repository_owner }}
-        run: python scripts/generate_dashboard.py
+        run: python3 scripts/generate_dashboard.py
 
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/dashboard.svg
+          git add -- assets
           if git diff --cached --quiet; then
             echo "Dashboard unchanged."
           else
             git commit -m "chore: update GitHub dashboard"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+            # another job may push at the same moment, so retry
+            for attempt in 1 2 3 4 5; do
+              if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                exit 0
+              fi
+              git rebase --abort 2>/dev/null || true
+              sleep $((attempt * 15))
+            done
+            echo "::warning::Could not push the new dashboard; the next run will try again."
           fi
