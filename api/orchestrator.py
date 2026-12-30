@@ -752,30 +752,6 @@ def health_check() -> Response:
     return Response("OK", status=200, mimetype="text/plain")
 
 
-@app.route("/debug")
-def debug_env() -> Response:
-    """Debug endpoint: shows masked env var status to diagnose Vercel config issues."""
-    import json as _json
-    from .config import spotify_config
-
-    def mask(val: str) -> str:
-        if not val:
-            return "NOT SET"
-        return val[:6] + "..." + val[-4:] + f" (len={len(val)})"
-
-    data = {
-        "SPOTIFY_CLIENT_ID": mask(spotify_config.client_id),
-        "SPOTIFY_SECRET_ID": mask(spotify_config.client_secret),
-        "SPOTIFY_REFRESH_TOKEN": mask(spotify_config.refresh_token),
-        "is_configured": spotify_config.is_configured(),
-    }
-    return Response(
-        _json.dumps(data, indent=2),
-        status=200,
-        mimetype="application/json",
-    )
-
-
 # ============================================================================
 # Main Entry Point
 # ============================================================================
