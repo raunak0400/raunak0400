@@ -10,6 +10,9 @@ import colorsys
 import json
 import os
 import random
+import re
+import threading
+from functools import lru_cache
 from io import BytesIO
 from typing import Any, Optional, Tuple
 
@@ -31,12 +34,26 @@ from .config import (
 )
 from .exceptions import (
     ImageProcessingError,
-    MusicWidgetError,
     ServiceNotConfiguredError,
 )
 
 
 app = Flask(__name__)
+
+# GitHub shows a broken image for anything that is not a quick 200, so the card always
+# answers with one: whatever has not arrived within this time is left out.
+FETCH_BUDGET_SECONDS = 2.5
+
+# The last good track, shown while this instance is warm and the music service is failing.
+_last_track: dict[str, Any] = {}
+
+# Characters XML 1.0 does not allow at all, not even escaped.
+INVALID_XML_CHARS = re.compile(r"[^\x09\x0a\x0d\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]")
+
+IDLE_TRACK = {
+    "track_name": "Nothing playing right now",
+    "artist_name": "Check back in a bit",
+}
 
 
 # ============================================================================
@@ -96,6 +113,27 @@ class ImageData:
         return self._song_palette
 
 
+def placeholder_art() -> Tuple[str, ColorPalette, ColorPalette]:
+    """Built-in artwork and colours, which need no network."""
+    return (
+        compact_svg_config.placeholder_image,
+        svg_config.default_bar_palette,
+        svg_config.default_song_palette,
+    )
+
+
+@lru_cache(maxsize=16)
+def load_art(url: str) -> Tuple[str, ColorPalette, ColorPalette]:
+    """
+    Download artwork and extract its colours.
+
+    Successes are remembered, so artwork that arrived too late for one card is there
+    for the next one. Failures raise and are not remembered.
+    """
+    image_data = ImageData(url)
+    return (image_data.get_base64(), image_data.bar_palette, image_data.song_palette)
+
+
 def load_image_with_fallback(url: str) -> Tuple[str, ColorPalette, ColorPalette]:
     """
     Load image and extract color palettes, with fallback handling.
@@ -108,32 +146,10 @@ def load_image_with_fallback(url: str) -> Tuple[str, ColorPalette, ColorPalette]
     """
     if url:
         try:
-            image_data = ImageData(url)
-            return (
-                image_data.get_base64(),
-                image_data.bar_palette,
-                image_data.song_palette,
-            )
-        except ImageProcessingError:
-            pass  # Fall through to placeholder
-
-    # Try placeholder URL for random colors
-    try:
-        image_data = ImageData(svg_config.placeholder_url)
-        return (
-            svg_config.placeholder_image,
-            image_data.bar_palette,
-            image_data.song_palette,
-        )
-    except ImageProcessingError:
-        pass  # Fall through to defaults
-
-    # Use defaults
-    return (
-        svg_config.placeholder_image,
-        svg_config.default_bar_palette,
-        svg_config.default_song_palette,
-    )
+            return load_art(url)
+        except ImageProcessingError as e:
+            print(f"Album art unavailable: {e}")
+    return placeholder_art()
 
 
 def normalize_text_palette(
@@ -324,7 +340,8 @@ def escape_xml(text: str) -> str:
         Escaped text safe for XML attributes and content
     """
     return (
-        text.replace("&", "&amp;")
+        INVALID_XML_CHARS.sub("", str(text))
+            .replace("&", "&amp;")
             .replace("<", "&lt;")
             .replace(">", "&gt;")
             .replace('"', "&quot;")
@@ -375,6 +392,7 @@ def make_svg(
     background_type: str = "color",
     show_status: bool = False,
     is_compact: bool = False,
+    art: Optional[Tuple[str, ColorPalette, ColorPalette]] = None,
 ) -> str:
     """
     Generate SVG widget from normalized track data.
@@ -386,6 +404,7 @@ def make_svg(
         background_type: Type of background ("color", "blur_dark", "blur_light")
         show_status: Whether to show "Vibing to:" / "Recently played:" text
         is_compact: Whether to use compact mode layout
+        art: Artwork and colours already loaded; the built-in ones when None
     
     Returns:
         Rendered SVG template string
@@ -403,9 +422,8 @@ def make_svg(
     # Calculate beat duration from BPM
     beat_duration_ms = int(60000 / tempo) if tempo > 0 else 500
 
-    # Load image and extract colors first (needed for per-bar colors)
-    album_art_url = track_data.get("album_art_url", "")
-    image, bar_palette, song_palette = load_image_with_fallback(album_art_url)
+    # Image and colors first (needed for per-bar colors)
+    image, bar_palette, song_palette = art or placeholder_art()
 
     # Compress brightness so the gradient stays readable and bars aren't
     # too dark or washed out
@@ -493,8 +511,8 @@ def make_svg(
         # Track info
         "artist_name": artist_name,
         "song_name": song_name,
-        "song_uri": track_data.get("track_url", ""),
-        "artist_uri": track_data.get("artist_url", ""),
+        "song_uri": escape_xml(track_data.get("track_url", "")),
+        "artist_uri": escape_xml(track_data.get("artist_url", "")),
         # Image and colors
         "image": image,
         "bar_palette": bar_palette,
@@ -570,32 +588,45 @@ def get_active_service() -> Tuple[str, Any]:
 
 
 # ============================================================================
-# Error Response Generation
+# Staying up
 # ============================================================================
 
 
-def make_error_svg(message: str, status_code: int = 500) -> Response:
+def fetch_card_data() -> Tuple[Optional[dict], Optional[tuple]]:
     """
-    Generate an error SVG response.
-    
-    Args:
-        message: Error message to display
-        status_code: HTTP status code
-        
-    Returns:
-        Flask Response with error SVG
-    """
-    # Simple error SVG
-    error_svg = f"""<svg width="{svg_config.width}" height="{svg_config.height}" xmlns="http://www.w3.org/2000/svg">
-        <rect width="100%" height="100%" fill="#1a1a1a" rx="5"/>
-        <text x="50%" y="50%" fill="#ff6b6b" font-family="sans-serif" font-size="14" text-anchor="middle" dominant-baseline="middle">
-            {escape_xml(message)}
-        </text>
-    </svg>"""
+    Fetch the track and its artwork, giving up after FETCH_BUDGET_SECONDS.
 
-    resp = Response(error_svg, mimetype="image/svg+xml", status=status_code)
-    resp.headers["Cache-Control"] = "no-cache"
-    return resp
+    The work runs on its own thread because per-request timeouts cannot bound the total:
+    one card can need several calls to several services.
+
+    Returns:
+        Tuple of (track_data, art); either is None if it did not arrive
+    """
+    found: dict[str, Any] = {}
+
+    def work() -> None:
+        try:
+            _, service = get_active_service()
+            found["track"] = service.get_now_playing()
+            found["art"] = load_image_with_fallback(found["track"].get("album_art_url", ""))
+        except Exception as e:  # any failure must still end in a card
+            print(f"Now playing lookup failed: {e}")
+
+    worker = threading.Thread(target=work, daemon=True)
+    worker.start()
+    worker.join(FETCH_BUDGET_SECONDS)
+    return found.get("track"), found.get("art")
+
+
+def plain_card(is_compact: bool) -> str:
+    """A card with no moving parts, in case the template itself cannot be rendered."""
+    cfg = compact_svg_config if is_compact else svg_config
+    return (
+        f'<svg width="{cfg.width}" height="{cfg.height}" xmlns="http://www.w3.org/2000/svg">'
+        f'<rect width="100%" height="100%" rx="{cfg.border_radius}" fill="#{cfg.default_background}"/>'
+        '<text x="50%" y="50%" fill="#c8c8c8" font-family="sans-serif" font-size="14" '
+        'text-anchor="middle" dominant-baseline="middle">Now Playing</text></svg>'
+    )
 
 
 # ============================================================================
@@ -621,22 +652,35 @@ def catch_all(path: str) -> Response:
     show_status = request.args.get("show_status", "").lower() in ("true", "1", "yes")
     is_compact = request.args.get("compact", "").lower() in ("true", "1", "yes")
 
-    try:
-        service_name, service = get_active_service()
-    except MusicWidgetError as e:
-        return make_error_svg(e.message, e.status_code)
+    track, art = fetch_card_data()
+    fresh = track is not None
+    if fresh:
+        _last_track.update(track=track, art=art)
+    elif _last_track:
+        track, art = {**_last_track["track"], "is_playing": False}, _last_track["art"]
 
     try:
-        track_data = service.get_now_playing()
-    except MusicWidgetError as e:
-        return make_error_svg(e.message, e.status_code)
+        svg = make_svg(
+            track or IDLE_TRACK,
+            background_color,
+            border_color,
+            background_type,
+            show_status,
+            is_compact,
+            art,
+        )
     except Exception as e:
-        return make_error_svg(f"Error: {str(e)}", 500)
-
-    svg = make_svg(track_data, background_color, border_color, background_type, show_status, is_compact)
+        print(f"Card rendering failed: {e}")
+        svg = plain_card(is_compact)
 
     resp = Response(svg, mimetype="image/svg+xml")
-    resp.headers["Cache-Control"] = "s-maxage=1"
+    # The CDN answers from its copy at once and refreshes it in the background, so visitors
+    # do not wait for a slow music service. A stand-in card is kept only briefly.
+    resp.headers["Cache-Control"] = (
+        "public, max-age=0, s-maxage=30, stale-while-revalidate=3600"
+        if fresh
+        else "public, max-age=0, s-maxage=5"
+    )
 
     return resp
 
