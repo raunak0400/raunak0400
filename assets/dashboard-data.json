@@ -24,7 +24,7 @@
   "Nix": 2560,
   "PowerShell": 799,
   "Procfile": 69,
-  "Python": 1346823,
+  "Python": 1348232,
   "Shell": 75255,
   "TypeScript": 2614157
  },
@@ -166,7 +166,7 @@
    150,
    104,
    46,
-   92
+   95
   ],
   "issues": [
    0,
